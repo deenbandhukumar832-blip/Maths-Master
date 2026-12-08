@@ -1,0 +1,6 @@
+{
+  "name": "Maths Master",
+  "description": "AI-powered Mathematics learning and practice platform for Class 1 to 12 in Hindi and English with chapter-wise textbook exercises, step-by-step solutions, answer checking, mock tests, and progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
