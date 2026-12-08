@@ -1,52 +1,89 @@
 package com.example.ui.theme
 
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 
-private val DarkColorScheme =
-  darkColorScheme(primary = Purple80, secondary = PurpleGrey80, tertiary = Pink80)
-
-private val LightColorScheme =
-  lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40,
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
+private val LightColors = lightColorScheme(
+    primary = RoyalCobalt,
     onPrimary = Color.White,
+    primaryContainer = CobaltContainerLight,
+    onPrimaryContainer = DeepCobalt,
+    secondary = EmeraldMastery,
     onSecondary = Color.White,
+    secondaryContainer = EmeraldSoftLight,
+    onSecondaryContainer = EmeraldSoftDark,
+    tertiary = AmberGold,
     onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
-  )
+    tertiaryContainer = AmberContainerLight,
+    onTertiaryContainer = AmberContainerDark,
+    error = CoralHard,
+    onError = Color.White,
+    errorContainer = CoralSoftLight,
+    onErrorContainer = CoralSoftDark,
+    background = PorcelainLight,
+    onBackground = TextPrimaryLight,
+    surface = CardWhite,
+    onSurface = TextPrimaryLight,
+    surfaceVariant = SurfaceVarLight,
+    onSurfaceVariant = TextSecondaryLight,
+    outline = OutlineLight
+)
+
+private val DarkColors = darkColorScheme(
+    primary = BrightSkyBlue,
+    onPrimary = DeepCobalt,
+    primaryContainer = CobaltContainerDark,
+    onPrimaryContainer = CobaltContainerLight,
+    secondary = EmeraldMint,
+    onSecondary = EmeraldSoftDark,
+    secondaryContainer = EmeraldSoftDark,
+    onSecondaryContainer = EmeraldSoftLight,
+    tertiary = AmberGoldBright,
+    onTertiary = AmberContainerDark,
+    tertiaryContainer = AmberContainerDark,
+    onTertiaryContainer = AmberContainerLight,
+    error = Color(0xFFF87171),
+    onError = CoralSoftDark,
+    errorContainer = CoralSoftDark,
+    onErrorContainer = CoralSoftLight,
+    background = MidnightDark,
+    onBackground = TextPrimaryDark,
+    surface = CardSlateDark,
+    onSurface = TextPrimaryDark,
+    surfaceVariant = SurfaceVarDark,
+    onSurfaceVariant = TextSecondaryDark,
+    outline = OutlineDark
+)
+
+val MathsShapes = Shapes(
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(22.dp),
+    extraLarge = RoundedCornerShape(28.dp)
+)
 
 @Composable
-fun MyApplicationTheme(
-  darkTheme: Boolean = isSystemInDarkTheme(),
-  // Dynamic color is available on Android 12+
-  dynamicColor: Boolean = true,
-  content: @Composable () -> Unit,
+fun MathsMasterTheme(
+    darkThemeOverride: String = "SYSTEM",
+    useHindiTypography: Boolean = false,
+    content: @Composable () -> Unit
 ) {
-  val colorScheme =
-    when {
-      dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-        val context = LocalContext.current
-        if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-      }
-
-      darkTheme -> DarkColorScheme
-      else -> LightColorScheme
+    val isDark = when (darkThemeOverride) {
+        "DARK" -> true
+        "LIGHT" -> false
+        else -> isSystemInDarkTheme()
     }
-
-  MaterialTheme(colorScheme = colorScheme, typography = Typography, content = content)
+    MaterialTheme(
+        colorScheme = if (isDark) DarkColors else LightColors,
+        typography = buildTypography(useHindiPrimary = useHindiTypography),
+        shapes = MathsShapes,
+        content = content
+    )
 }
